@@ -1,0 +1,45 @@
+# Environment variables & secrets (NEVER commit to git!)
+.env
+*.env
+.env.*
+backend/.env
+backend/*.env
+
+# Local Databases (SQLite)
+*.db
+*.sqlite
+*.sqlite3
+veloura.db
+backend/veloura.db
+backend/*.db
+veloura.db-journal
+backend/veloura.db-journal
+
+# Python build & caches
+__pycache__/
+backend/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Node.js & Vite build artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
