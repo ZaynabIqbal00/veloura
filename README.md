@@ -27,53 +27,11 @@ Designed with a calming, uncluttered, light-first aesthetic inspired by high-end
 - **Charcoal Text**: `#1F2937`
 - **Typography**: *Plus Jakarta Sans* & *Playfair Display*
 
----
-
-## 🚀 Quick Start (Single Command)
 
 ### Prerequisites
 - Python 3.10+ (FastAPI and Uvicorn)
 - Node.js 18+ (for development or frontend rebuilds)
 
-### Run Immediately
-From the project root directory, run:
-```bash
-python run.py
-```
-*Or double-click `start.bat` on Windows.*
-
-Open your browser to: **[http://localhost:8000](http://localhost:8000)**
-
-Veloura auto-initializes the local SQLite database (`veloura.db`) and pre-seeds **3 months of realistic cycle and symptom data** so all charts, predictions, and pattern detection insights look rich immediately!
-
----
-
-## ☁️ Free Cloud Deployment (Render & Railway)
-
-Veloura includes a production-ready multi-stage `Dockerfile`, `render.yaml`, and `railway.json`.
-
-### Option A: Deploy on Render (Free)
-1. Fork or push this repository to GitHub.
-2. Sign in to [Render](https://render.com) and click **New +** → **Blueprint**.
-3. Select your `veloura` repository.
-4. Render will automatically detect `render.yaml` and configure the Docker Web Service.
-5. (Optional) In Environment Variables, set `GEMINI_API_KEY` with your key from [Google AI Studio](https://aistudio.google.com/apikey).
-6. Click **Apply**. Your app will be live on `https://<your-service>.onrender.com`!
-
-### Option B: Deploy on Railway (Free)
-1. Fork or push this repository to GitHub.
-2. Sign in to [Railway](https://railway.app) and click **New Project** → **Deploy from GitHub repo**.
-3. Select `veloura`. Railway will build the multi-stage Dockerfile automatically.
-4. In **Variables**, add `GEMINI_API_KEY` (optional) and Railway will assign a public domain under **Settings** → **Networking**.
-
-### Option C: Run with Docker Locally
-```bash
-docker build -t veloura .
-docker run -p 8000:8000 -e PORT=8000 veloura
-```
-Visit `http://localhost:8000`.
-
----
 
 - **Frontend**:
   - **React 18** + **Vite**
@@ -87,15 +45,6 @@ Visit `http://localhost:8000`.
 
 ---
 
-## 📱 Feature Walkthrough
-
-### 1. Interactive Cycle Ring (Today Dashboard)
-- Displays current **Cycle Day** (e.g. Day 13), **Cycle Phase** (Menstrual, Follicular, Ovulatory, Luteal), and days remaining.
-- **Daily Pregnancy Chance**: Very Low, Low, Medium, High, or Peak based on standard clinical fertile window calculations.
-- **Irregular / PCOS Mode**:
-  - Replaces rigid dates with calm date ranges (e.g., *"Expected: Dec 2 – Dec 12"*).
-  - When past range, displays compassionate check-in prompts (*"Your body follows its own rhythm. Irregularity is common and natural — how are you feeling today?"*) instead of alarmist red late alerts.
-- **Daily Phase Cards**: Swipeable nutrition, energy, and wellness tips tailored to today's specific biological phase.
 
 ### 2. Multi-Stage Mode Selector
 Easily switch between three biological tracking modes via the header pill:
@@ -130,46 +79,3 @@ Easily switch between three biological tracking modes via the header pill:
   - *"Cramps peak on Day 1 of flow and subside by 70% on Day 2."*
   - *"Emotional resilience peaks during Cycle Days 6–12 (Follicular Phase)."*
 
-### 6. Doctor Summary Export Modal
-- Generates a clean, professional clinical document ready for OB/GYN or healthcare consultations.
-- Includes cycle variance scores, mean intermenstrual intervals, bleeding durations, and symptom prevalence by cycle phase.
-- **One-click "Print / PDF"** with print-optimized CSS (`@media print`).
-- **"Copy Clinical Summary"** for messaging your physician via patient portals (MyChart, etc.).
-
-### 7. Granular Partner Sync & Privacy Controls
-- **6-Digit Pairing Code** (e.g. `VEL782`).
-- **Granular Privacy Toggles**:
-  - Share Cycle Phase & Support Tips: `ON`
-  - Share Daily Moods: `ON`
-  - Share Detailed Physical Symptoms: `OFF` *(Defaulted to OFF to preserve intimate physical privacy)*.
-- **Live Partner Screen Preview**: Displays the exact read-only interface your partner sees.
-
-### 8. Privacy Tab & Safe Lock
-- **4-Digit PIN Lock**: Set a device PIN with an interactive keypad overlay.
-- **JSON Data Export**: Full, unencrypted backup download of all profile and cycle logs.
-- **JSON Data Import**: Restore past backups anytime.
-- **Reset Demo Data**: Re-seeds 3 months of rich sample data with one click.
-- **Wipe All Data**: Permanently erases all logs and returns to a fresh blank slate.
-
----
-
-## 🛠️ Developer Mode (Vite Hot Reload)
-
-If you wish to run the backend and Vite dev server separately with instant hot-reloading:
-
-```bash
-# Terminal 1: Backend
-cd backend
-python main.py
-
-# Terminal 2: Frontend
-cd frontend
-npm run dev
-```
-
-Frontend dev server runs at: `http://localhost:5173` (proxies `/api` to `http://localhost:8000`).
-
----
-
-## 📜 License
-MIT License. Built for privacy, bodily autonomy, and women's health.
